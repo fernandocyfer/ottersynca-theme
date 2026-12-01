@@ -1,0 +1,39 @@
+name: Publicar landing page do OtterSynca
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/publish-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ottersynca-publish-site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter o histórico completo
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Verificar os arquivos públicos
+        run: |
+          node --check site/app.js
+          test -s site/index.html
+          test -s site/styles.css
+          test -s site/assets/otter-icon.png
+          if find site -type f \( -name '*.php' -o -name '.env*' -o -name '*.zip' -o -name '*.pem' -o -name '*.key' \) | grep -q .; then
+            echo 'Arquivos não públicos encontrados na pasta site.' >&2
+            exit 1
+          fi
+      - name: Publicar somente os arquivos estáticos
+        run: |
+          git subtree split --prefix=site --branch=generated-site
+          git push origin generated-site:deploy-site

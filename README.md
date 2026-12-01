@@ -1,3 +1,5 @@
+> **Landing page do OtterSynca:** consulte [SITE.md](SITE.md). O novo site fica em `site/`, com publicação automática na branch `deploy-site`.
+
 # Cyfer Plugins Theme
 
 Tema WordPress moderno e responsivo para venda de plugins da Cyfer Development.

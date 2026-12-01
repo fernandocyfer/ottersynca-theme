@@ -1,0 +1,6 @@
+{
+  "domain": "ottersynca.com",
+  "type": "static",
+  "repository": "fernandocyfer/ottersynca-theme",
+  "branch": "deploy-site"
+}
