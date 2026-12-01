@@ -38,3 +38,7 @@ A integração só está concluída quando a URL pública exibir a nova mensagem
 ## WordPress Free e Pro
 
 Os códigos ficam em seus repositórios próprios. A versão atual do add-on Pro ainda utiliza EDD para ativação; a entrega inicial deve incluir uma chave válida ou uma versão do add-on ajustada e testada para o novo modelo. Não basta enviar um ZIP que exige uma chave não fornecida.
+
+## Estado verificado em 1 de dezembro de 2026
+
+O hPanel confirmou implantação concluída em ottersynca.com/public_html a partir da branch deploy-site e informou que a implantação automática está ativada. HTML, CSS, JavaScript e ícone responderam com HTTP 200 em HTTPS. O backup anterior está preservado localmente na pasta de evidências da revisão.
